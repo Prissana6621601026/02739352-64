@@ -1,0 +1,49 @@
+// เช็คเวอร์ชัน docker
+docker -v
+
+//รัน docker
+docker compose up -d # -d คือรันแล้วออกสามารถพิมพ์คำสั่งถัดไปใน terminal ได้เลย
+
+//docker ดึงจาก docker hub
+docker pull <image name> ต้องมีชื่อใน docker hub
+
+//run docker container
+docker run <container id>
+
+//รัน nginx
+docker run nginx 
+
+//create docker container
+docker create busybox ping google.com 
+
+//start docker container ที่สร้าง
+docker start <container id>
+
+//stop docker หยุด container ที่รันอยู่
+docker stop <container id>
+
+//ลบ container
+docker rm <container id>
+
+// remote เข้าตัว container
+docker exec -it 9d0690e606ec sh  //bash กับ sh ไม่เหมือนกัน ต้องเลือกใช้ เมื่อเข้าได้แล้ว path ข้างหน้าต้องเป็นชื่อ container ที่เราจะเข้า
+docker exec -it 9d0690e606ec bash
+
+//เรียกดู docker ที่รันอยู่
+docker ps --all (ทั้งหมด)
+docker ps (เฉพาะที่รันอยู่)
+
+//เรียกดู images ที่มีในเครื่อง
+docker images 
+docker images ls
+
+//โหลด images ตามนี้
+docker pull wordpress
+docker pull mysql:5.7
+docker pull phpmyadmin/phpmyadmin
+
+//เรียกดู image ที่มี
+docker image ls
+
+//สร้าง network (เครือข่าย)
+docker network create wordpress << ชื่อเครือข่าย
